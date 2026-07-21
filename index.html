@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>American Ave · Cincinnati Voucher Flow (mockup)</title>
+<style>
+  :root {
+    --ink: #2b1b45;
+    --ink-soft: #6b6478;
+    --purple: #7c3aed;
+    --purple-deep: #5b21a6;
+    --lav-bg: #ede4f7;
+    --page: #f7f8fa;
+    --line: #e7e5ee;
+    --mag-a: #9d1f6f;
+    --mag-b: #e01f7e;
+    --warn-bg: #fdf7e4;
+    --warn-bd: #e3a72c;
+    --warn-tx: #8a5a12;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--page);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; letter-spacing: -.5px; }
+  .brand .flag { font-size: 22px; }
+  .brand .am { color: #6b1f8f; }
+  .brand .ave { color: #9b8fb0; font-weight: 700; font-size: 15px; align-self: flex-end; margin-bottom: 3px; }
+  .need-help { display:flex; align-items:center; gap:7px; color: var(--ink-soft); font-size: 15px; font-weight: 500; }
+  .need-help .q { width:20px;height:20px;border-radius:50%;border:1.5px solid var(--ink-soft); display:inline-flex;align-items:center;justify-content:center;font-size:12px;}
+
+  /* ---------- page frame with faint side gutters like the real portal ---------- */
+  .frame {
+    max-width: 1360px;
+    margin: 0 auto;
+    background:
+      linear-gradient(#fff,#fff) padding-box;
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    min-height: calc(100vh - 64px);
+  }
+  .inner { max-width: 760px; margin: 0 auto; padding: 40px 24px 90px; }
+
+  /* ---------- property header (confirmation view) ---------- */
+  .prop-head { padding: 8px 4px 26px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  .prop-head .addr { font-size: 20px; font-weight: 800; color: var(--ink); margin: 0 0 20px; }
+  .prop-head .lbl { font-size: 12px; letter-spacing: .06em; color: var(--ink-soft); font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+  .prop-head .val { font-size: 18px; font-weight: 800; color: var(--ink); margin-bottom: 18px; }
+  .badge-pending {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--warn-bg); color: var(--warn-tx);
+    border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 15px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero { text-align: center; padding: 8px 0 4px; }
+  .hero .icon {
+    width: 66px; height: 66px; border-radius: 50%;
+    background: var(--lav-bg); color: var(--purple);
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-bottom: 22px;
+  }
+  .hero h1 { font-size: 30px; line-height: 1.2; margin: 0 auto 14px; max-width: 560px; color: var(--ink); font-weight: 800; }
+  .hero p.sub { color: var(--ink-soft); font-size: 17px; line-height: 1.5; max-width: 560px; margin: 0 auto; }
+
+  .warn {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--warn-bg); border: 1.5px solid var(--warn-bd);
+    color: var(--warn-tx); border-radius: 12px; padding: 18px 20px;
+    max-width: 700px; margin: 30px auto 0; font-weight: 700; line-height: 1.5; font-size: 16px;
+  }
+  .warn svg { flex: 0 0 auto; margin-top: 2px; }
+
+  .cta-row { display: flex; gap: 14px; justify-content: center; margin: 34px 0 0; flex-wrap: wrap; }
+
+  .btn { font: inherit; font-weight: 700; font-size: 16px; border-radius: 10px; padding: 15px 26px; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 10px; transition: transform .05s ease, box-shadow .15s ease, opacity .15s; }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { color: #fff; background: linear-gradient(90deg, var(--mag-a), var(--mag-b)); box-shadow: 0 6px 18px rgba(224,31,126,.28); }
+  .btn-primary:hover { box-shadow: 0 8px 22px rgba(224,31,126,.36); }
+  .btn-primary[disabled] { opacity: .45; cursor: not-allowed; box-shadow:none; }
+  .btn-outline { background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
+  .btn-outline:hover { border-color: #cfc9db; }
+
+  hr.soft { border: none; border-top: 1px solid var(--line); margin: 34px auto; max-width: 700px; }
+  .reassure { color: var(--ink-soft); font-size: 16px; line-height: 1.6; max-width: 600px; margin: 0 auto; text-align: center; }
+
+  /* ---------- what happens next ---------- */
+  .whn { max-width: 560px; margin: 46px auto 0; }
+  .whn h2 { font-size: 22px; font-weight: 800; margin: 0 0 26px; }
+  .step { display: flex; gap: 18px; position: relative; padding-bottom: 30px; }
+  .step:last-child { padding-bottom: 0; }
+  .step .rail { position: absolute; left: 20px; top: 42px; bottom: -6px; width: 3px; background: var(--line); }
+  .step:last-child .rail { display: none; }
+  .step.cur .rail { background: var(--purple); }
+  .dot { width: 42px; height: 42px; border-radius: 50%; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; z-index: 1; }
+  .dot.done { background: var(--purple); color: #fff; }
+  .dot.cur { background: #fff; border: 2px solid var(--purple); color: var(--purple); }
+  .dot.todo { background: #fff; border: 2px solid var(--line); color: var(--ink-soft); }
+  .step .txt .k { font-weight: 800; letter-spacing: .04em; text-transform: uppercase; font-size: 14px; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+  .step.cur .txt .k { color: var(--purple); }
+  .step .txt .k .here { background: var(--lav-bg); color: var(--purple); border-radius: 999px; padding: 3px 10px; font-size: 11px; letter-spacing: .02em; }
+  .step .txt .d { color: var(--ink-soft); font-size: 15px; line-height: 1.5; margin-top: 5px; }
+
+  /* ---------- modal ---------- */
+  .overlay { position: fixed; inset: 0; background: rgba(30,20,45,.55); display: none; align-items: flex-start; justify-content: center; padding: 40px 16px; z-index: 40; overflow-y: auto; }
+  .overlay.open { display: flex; }
+  .modal { background: #fff; width: 100%; max-width: 560px; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 80px rgba(20,10,40,.35); animation: pop .18s ease; }
+  @keyframes pop { from { transform: translateY(14px) scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
+  .modal .cap { background: linear-gradient(120deg, var(--mag-a), var(--mag-b)); color: #fff; padding: 28px 28px 30px; text-align: center; position: relative; }
+  .modal .cap .m-icon { width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,.22); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+  .modal .cap h3 { margin: 0 0 10px; font-size: 25px; font-weight: 800; }
+  .modal .cap p { margin: 0 auto; font-size: 16px; line-height: 1.5; max-width: 420px; opacity: .96; }
+  .modal .cap .x, .modal .cap .back { position: absolute; top: 18px; background: transparent; border: none; color: #fff; cursor: pointer; font-size: 22px; line-height: 1; opacity: .9; }
+  .modal .cap .x { right: 20px; }
+  .modal .cap .back { left: 20px; font-size: 24px; }
+  .modal .body { padding: 26px 28px 8px; }
+  .modal .foot { padding: 16px 28px 26px; border-top: 1px solid var(--line); margin-top: 8px; }
+  .modal .foot .still { color: var(--ink-soft); font-size: 15px; margin: 0 0 14px; line-height: 1.5; }
+  .modal .foot .still b { color: var(--ink); }
+  .block { width: 100%; justify-content: center; }
+
+  /* voucher sample card */
+  .vcard-wrap { text-align: center; }
+  .vcard {
+    text-align: left; border: 1px solid #eceaf1; border-radius: 16px; padding: 22px 24px;
+    box-shadow: 0 10px 26px rgba(30,20,50,.10); max-width: 420px; margin: 4px auto 0; background:#fff;
+  }
+  .vcard .lab { color: var(--ink-soft); font-size: 15px; }
+  .vnum-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 2px 0 12px; }
+  .vcard .vnum { font-size: 27px; font-weight: 800; letter-spacing: -.5px; color: var(--ink); }
+  .chip-signed { background: #c9f2dd; color: #0f7a4d; border-radius: 999px; padding: 4px 14px; font-weight: 700; font-size: 14px; }
+  .vrow { display: flex; gap: 34px; margin-bottom: 12px; }
+  .vrow .k { color: var(--ink-soft); font-size: 15px; }
+  .vrow .v { font-weight: 800; color: var(--ink); font-size: 16px; }
+  .vcard .issuer-lab { color: var(--ink-soft); font-size: 15px; margin-top: 6px; }
+  .vcard .issuer { font-weight: 800; font-size: 18px; margin: 2px 0 2px; }
+  .vcard .issuer-addr { color: var(--ink-soft); font-size: 15px; line-height: 1.4; }
+  .cap-note { color: var(--ink-soft); font-size: 15px; margin: 14px auto 0; max-width: 430px; text-align: center; }
+  .hint { color: var(--ink-soft); font-size: 15px; line-height: 1.55; text-align: center; margin: 20px auto 6px; max-width: 440px; }
+
+  /* voucher input */
+  .field-lab { font-weight: 800; letter-spacing: .04em; text-transform: uppercase; font-size: 13px; color: var(--ink); margin: 6px 0 10px; }
+  .vinput { width: 100%; font: inherit; font-size: 20px; font-weight: 700; letter-spacing: .5px; padding: 16px 18px; border: 1.5px solid var(--line); border-radius: 12px; color: var(--ink); outline: none; text-align: center; }
+  .vinput::placeholder { color: #b9b3c6; font-weight: 600; letter-spacing: .3px; }
+  .vinput:focus { border-color: var(--purple); box-shadow: 0 0 0 4px rgba(124,58,237,.12); }
+  .vinfo { color: var(--ink-soft); font-size: 14px; text-align: center; margin: 12px auto 4px; max-width: 420px; line-height: 1.5; }
+
+  .foot-note { text-align: center; color: #b7b2c2; font-size: 12px; padding: 26px; }
+  .demo-tag { position: fixed; left: 14px; bottom: 14px; background: #2b1b45; color: #fff; font-size: 12px; padding: 6px 12px; border-radius: 8px; opacity: .82; z-index: 3; }
+</style>
+</head>
+<body>
+
+  <!-- ========== TOP BAR ========== -->
+  <div class="topbar">
+    <div class="brand"><span class="flag">🇺🇸</span><span class="am">American</span><span class="ave">Ave</span></div>
+    <div class="need-help"><span class="q">?</span> Need help</div>
+  </div>
+
+  <div class="frame">
+    <div class="inner">
+
+      <!-- ============================================================= -->
+      <!-- VIEW A: reserve step (voucher number CTA)                      -->
+      <!-- ============================================================= -->
+      <section id="viewReserve">
+        <div class="hero">
+          <div class="icon">
+            <!-- doc-upload icon -->
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"/><path d="M12 17v-6"/><path d="m9.5 13.5 2.5-2.5 2.5 2.5"/></svg>
+          </div>
+          <h1>Your application is approved – one step left to reserve this home</h1>
+          <p class="sub">Congratulations on your approval! Until your voucher number is verified, this home stays available to all approved applicants.</p>
+        </div>
+
+        <div class="warn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <span>This home is not yet reserved. It remains available to all approved applicants. The first approved applicant to complete this step will reserve the home.</span>
+        </div>
+
+        <div class="cta-row">
+          <button class="btn btn-primary" onclick="openModal()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"/></svg>
+            Submit Voucher Number
+          </button>
+          <button class="btn btn-outline">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            Schedule a Call
+          </button>
+        </div>
+
+        <div class="whn">
+          <h2>What happens next</h2>
+          <div class="step">
+            <div class="rail"></div>
+            <div class="dot done">✓</div>
+            <div class="txt"><div class="k">Approved Application</div></div>
+          </div>
+          <div class="step cur">
+            <div class="rail"></div>
+            <div class="dot cur">2</div>
+            <div class="txt">
+              <div class="k">Enter Voucher Number <span class="here">You are here</span></div>
+              <div class="d">Enter the voucher number from your voucher packet to get your home reserved.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="dot todo">3</div>
+            <div class="txt">
+              <div class="k" style="color:var(--ink)">Voucher Review &amp; Submission</div>
+              <div class="d">Our specialists verify your voucher number and submit everything to your Housing Authority.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================= -->
+      <!-- VIEW B: confirmation ("we've got your voucher number")         -->
+      <!-- ============================================================= -->
+      <section id="viewDone" style="display:none">
+        <div class="prop-head">
+          <p class="addr">Your home: 1138 Queen Street, Cincinnati, OH 45214</p>
+          <div class="lbl">Housing Authority</div>
+          <div class="val">Cincinnati Metropolitan Housing Authority</div>
+          <div class="lbl">Application Approval Date</div>
+          <div class="val">Jul 15, 2026</div>
+          <span class="badge-pending">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Not yet reserved
+          </span>
+        </div>
+
+        <div class="hero" style="padding-top:34px">
+          <div class="icon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <h1>We've got your Voucher Number — reviewing it now</h1>
+          <p class="sub">We have your Voucher Number and are reviewing it</p>
+        </div>
+
+        <div class="cta-row">
+          <button class="btn btn-outline">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            Schedule a Call
+          </button>
+        </div>
+
+        <hr class="soft" />
+        <p class="reassure">Thanks! We've received your Voucher Number and your leasing agent is reviewing it. Once it's verified we'll submit it to your housing authority — no action needed from you right now.</p>
+
+        <div class="whn">
+          <h2>What happens next</h2>
+          <div class="step">
+            <div class="rail"></div>
+            <div class="dot done">✓</div>
+            <div class="txt"><div class="k">Approved Application</div></div>
+          </div>
+          <div class="step">
+            <div class="rail" style="background:var(--purple)"></div>
+            <div class="dot done">✓</div>
+            <div class="txt"><div class="k" style="color:var(--ink)">Voucher Number Submitted</div></div>
+          </div>
+          <div class="step cur">
+            <div class="dot cur">3</div>
+            <div class="txt">
+              <div class="k">Voucher Review &amp; Submission <span class="here">You are here</span></div>
+              <div class="d">Our specialists verify your voucher number and submit it to the Cincinnati Metropolitan Housing Authority landlord portal.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+    <div class="foot-note">Interactive mockup · American Ave × Cincinnati Metropolitan Housing Authority · voucher number shown is fictitious</div>
+  </div>
+
+  <!-- ========== MODAL ========== -->
+  <div class="overlay" id="overlay">
+
+    <!-- STEP 1: where to find your voucher number -->
+    <div class="modal" id="mStep1" style="display:none">
+      <div class="cap">
+        <button class="x" onclick="closeModal()">✕</button>
+        <div class="m-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"/></svg>
+        </div>
+        <h3>Let's get this home reserved</h3>
+        <p>It's the voucher number from your voucher packet — you don't need to upload anything.</p>
+      </div>
+      <div class="body">
+        <div class="vcard-wrap">
+          <div class="vcard">
+            <div class="lab">Voucher Number</div>
+            <div class="vnum-row">
+              <span class="vnum">4821-TT0358107-19246</span>
+              <span class="chip-signed">Signed</span>
+            </div>
+            <div class="vrow">
+              <div><div class="k">2 Bedroom</div></div>
+              <div><span class="k">Expiration Date:</span> <span class="v">8/26/2026</span></div>
+            </div>
+            <div class="issuer-lab">Issued by</div>
+            <div class="issuer">Cincinnati Metropolitan Housing Authority</div>
+            <div class="issuer-addr">1627 Western Avenue<br/>Cincinnati, OH 45214</div>
+          </div>
+          <p class="cap-note">Your voucher number is printed at the top of your voucher packet from the Cincinnati Metropolitan Housing Authority.</p>
+        </div>
+        <p class="hint">On the next screen, just type in this number — our RTA specialists take it from there and submit everything to your Housing Authority for you.</p>
+      </div>
+      <div class="foot">
+        <button class="btn btn-primary block" onclick="goStep2()">Continue</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: enter voucher number -->
+    <div class="modal" id="mStep2" style="display:none">
+      <div class="cap">
+        <button class="back" onclick="goStep1()">‹</button>
+        <button class="x" onclick="closeModal()">✕</button>
+        <div class="m-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"/></svg>
+        </div>
+        <h3>Enter your Voucher Number</h3>
+        <p>To reserve this home, enter the voucher number from your voucher packet. Until it's verified, this home stays available to all approved applicants.</p>
+      </div>
+      <div class="body">
+        <div class="field-lab">Voucher Number</div>
+        <input class="vinput" id="vInput" type="text" inputmode="text"
+               placeholder="e.g. 4821-TT0358107-19246"
+               oninput="checkInput()" autocomplete="off" />
+        <p class="vinfo">Enter it exactly as it appears on your voucher packet, including any dashes.</p>
+      </div>
+      <div class="foot">
+        <p class="still">Still needed: <b id="stillTxt">voucher number</b></p>
+        <button class="btn btn-primary block" id="submitBtn" disabled onclick="submitVoucher()">Submit Voucher Number</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="demo-tag">Mockup — click “Submit Voucher Number” to walk the flow</div>
+
+<script>
+  const overlay = document.getElementById('overlay');
+  const s1 = document.getElementById('mStep1');
+  const s2 = document.getElementById('mStep2');
+
+  function openModal(){ overlay.classList.add('open'); goStep1(); }
+  function closeModal(){ overlay.classList.remove('open'); }
+  function goStep1(){ s1.style.display='block'; s2.style.display='none'; }
+  function goStep2(){ s1.style.display='none'; s2.style.display='block'; document.getElementById('vInput').focus(); }
+
+  function checkInput(){
+    const v = document.getElementById('vInput').value.trim();
+    const ok = v.length >= 6;
+    document.getElementById('submitBtn').disabled = !ok;
+    document.getElementById('stillTxt').textContent = ok ? 'nothing — you\'re all set' : 'voucher number';
+  }
+
+  function submitVoucher(){
+    closeModal();
+    document.getElementById('viewReserve').style.display = 'none';
+    document.getElementById('viewDone').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // close on backdrop click
+  overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
